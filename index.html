@@ -1,0 +1,1437 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="好味指南：9 道家常美味的简单美食推荐，支持搜索、分类筛选和随机推荐。">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#f2eadc">
+  <title>好味指南｜今天，想吃点什么？</title>
+  <!-- 空 data URI：避免浏览器自动请求 favicon.ico -->
+  <link rel="icon" href="data:,">
+  <style>
+    /* ---------- 主题变量：改这里即可换配色 ---------- */
+    :root {
+      --paper: #f2eadc;
+      --surface: #fffaf1;
+      --card: #fffdf8;
+      --ink: #24372c;
+      --muted: #6f7166;
+      --line: rgba(36, 55, 44, 0.14);
+      --accent: #e45a33;
+      --accent-deep: #b93d1e;
+      --accent-strong: #c5411f;
+      --accent-stronger: #a53518;
+      --accent-soft: #ffd9c6;
+      --lemon: #f0c764;
+      --success: #526b42;
+      --success-bg: #eaf0df;
+      --warning: #96502d;
+      --warning-bg: #fff0de;
+      --font-body: "Microsoft YaHei", "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", system-ui, sans-serif;
+      --font-display: "Songti SC", "STZhongsong", "Noto Serif CJK SC", "SimSun", Georgia, serif;
+      --font-emoji: "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif;
+      --radius-lg: 34px;
+      --radius-sm: 999px;
+      --shadow-board: 0 30px 70px rgba(78, 55, 30, 0.10);
+      --ease: cubic-bezier(0.2, 0.75, 0.25, 1);
+    }
+
+    /* ---------- 基础样式 ---------- */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 20px; }
+    body {
+      margin: 0;
+      min-width: 300px;
+      color: var(--ink);
+      font-family: var(--font-body);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      background:
+        radial-gradient(circle at 5% 18%, rgba(228, 90, 51, 0.11), transparent 27%),
+        radial-gradient(circle at 96% 7%, rgba(240, 199, 100, 0.28), transparent 25%),
+        var(--paper);
+    }
+    button, input { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    button { color: inherit; }
+    [hidden] { display: none !important; }
+    :focus-visible { outline: 3px solid rgba(228, 90, 51, 0.58); outline-offset: 3px; }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    .skip-link {
+      position: fixed;
+      top: 12px;
+      left: 12px;
+      z-index: 100;
+      padding: 10px 16px;
+      border-radius: 10px;
+      background: var(--ink);
+      color: #fff;
+      font-size: 14px;
+      text-decoration: none;
+      transform: translateY(-170%);
+      transition: transform 0.2s;
+    }
+    .skip-link:focus { transform: translateY(0); }
+
+    /* ---------- 页头 ---------- */
+    .site-header {
+      width: min(1180px, calc(100% - 48px));
+      min-height: 92px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      color: var(--ink);
+      text-decoration: none;
+      border-radius: 14px;
+    }
+    .brand-mark {
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      border-radius: 52% 48% 44% 56% / 55% 48% 52% 45%;
+      background: var(--ink);
+      color: var(--surface);
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1;
+      box-shadow: 0 6px 14px rgba(36, 55, 44, 0.18);
+      transform: rotate(-5deg);
+      transition: transform 0.3s var(--ease);
+    }
+    .brand:hover .brand-mark { transform: rotate(5deg) scale(1.04); }
+    .brand-copy { display: flex; flex-direction: column; gap: 2px; }
+    .brand-copy strong {
+      font-family: var(--font-display);
+      font-size: 21px;
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: 0.06em;
+    }
+    .brand-copy small {
+      color: var(--muted);
+      font-size: 9px;
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: 0.22em;
+    }
+    .header-note {
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #596358;
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+    .header-note > span {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 4px rgba(228, 90, 51, 0.13);
+    }
+
+    /* ---------- 首屏标题与装饰插画 ---------- */
+    .hero {
+      width: min(1180px, calc(100% - 48px));
+      margin: 0 auto;
+      padding: 28px 8px 46px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.12fr) minmax(310px, 0.88fr);
+      align-items: center;
+      gap: 24px;
+    }
+    .hero-copy { position: relative; z-index: 1; }
+    .eyebrow {
+      margin: 0 0 19px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--accent-deep);
+      font-size: 12px;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: 0.18em;
+    }
+    .eyebrow > span { width: 28px; height: 2px; border-radius: 2px; background: var(--accent); }
+    .hero h1 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(3.25rem, 6.4vw, 5.5rem);
+      font-weight: 700;
+      line-height: 1.13;
+      letter-spacing: -0.035em;
+    }
+    .hero-accent {
+      position: relative;
+      z-index: 0;
+      display: inline-block;
+      isolation: isolate;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+    .hero-accent::after {
+      content: "";
+      position: absolute;
+      left: 3%;
+      right: -2%;
+      bottom: 0.07em;
+      z-index: -1;
+      height: 0.17em;
+      border-radius: 99px;
+      background: var(--lemon);
+      opacity: 0.65;
+      transform: rotate(-1deg);
+    }
+    .hero-lead {
+      max-width: 455px;
+      margin: 24px 0 25px;
+      color: #5e645a;
+      font-size: 16px;
+      line-height: 1.85;
+      letter-spacing: 0.01em;
+    }
+    .hero-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 5px;
+      border-bottom: 1.5px solid rgba(36, 55, 44, 0.38);
+      border-radius: 2px;
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .hero-link:hover { color: var(--accent-deep); border-color: var(--accent); }
+    .hero-arrow {
+      width: 26px;
+      height: 26px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--ink);
+      color: var(--surface);
+      font-size: 13px;
+      transition: transform 0.25s var(--ease), background 0.2s;
+    }
+    .hero-link:hover .hero-arrow { background: var(--accent); transform: translateY(3px); }
+    .hero-art {
+      position: relative;
+      width: 100%;
+      max-width: 430px;
+      height: 358px;
+      justify-self: end;
+      display: grid;
+      place-items: center;
+    }
+    .hero-art::before {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 24px 50px rgba(155, 58, 29, 0.22);
+      transform: translate(-48%, -51%) rotate(-8deg);
+    }
+    .hero-art::after {
+      content: "";
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      background-image: radial-gradient(var(--ink) 1.4px, transparent 1.5px);
+      background-size: 12px 12px;
+      opacity: 0.22;
+      transform: rotate(8deg);
+    }
+    .hero-plate {
+      position: relative;
+      z-index: 1;
+      width: 252px;
+      height: 252px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: #fffaf0;
+      box-shadow:
+        inset 0 0 0 13px #f1e5d2,
+        inset 0 0 0 15px rgba(36, 55, 44, 0.07),
+        0 28px 48px rgba(78, 45, 22, 0.24);
+      transform: rotate(5deg);
+    }
+    .plate-emoji {
+      font-family: var(--font-emoji);
+      font-size: 132px;
+      line-height: 1;
+      filter: drop-shadow(0 18px 13px rgba(78, 46, 24, 0.2));
+      transform: rotate(-5deg);
+    }
+    .hero-stamp {
+      position: absolute;
+      top: 4px;
+      left: 0;
+      z-index: 2;
+      width: 86px;
+      height: 86px;
+      display: grid;
+      place-content: center;
+      border: 2px solid rgba(255, 255, 255, 0.15);
+      border-radius: 50%;
+      outline: 1px dashed rgba(244, 238, 226, 0.45);
+      outline-offset: -7px;
+      background: var(--ink);
+      color: var(--paper);
+      box-shadow: 0 8px 20px rgba(36, 55, 44, 0.2);
+      font-family: var(--font-display);
+      font-size: 13px;
+      line-height: 1.4;
+      text-align: center;
+      transform: rotate(-10deg);
+    }
+    .hero-stamp strong {
+      display: block;
+      color: #f4c568;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+    .hero-tag {
+      position: absolute;
+      right: 4px;
+      bottom: 14px;
+      z-index: 2;
+      padding: 11px 18px 12px;
+      border: 1.5px solid rgba(36, 55, 44, 0.18);
+      border-radius: 16px;
+      background: #fff9ed;
+      box-shadow: 0 10px 0 -2px rgba(36, 55, 44, 0.1);
+      color: var(--ink);
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.15;
+      text-align: center;
+      transform: rotate(4deg);
+    }
+    .hero-tag small {
+      display: block;
+      margin-top: 4px;
+      color: var(--muted);
+      font-family: var(--font-body);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+    }
+
+    /* ---------- 食单主面板 ---------- */
+    .menu-board {
+      position: relative;
+      width: min(1240px, calc(100% - 40px));
+      margin: 0 auto;
+      padding: 30px 36px 42px;
+      border: 1px solid rgba(36, 55, 44, 0.08);
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+      box-shadow: var(--shadow-board);
+    }
+    .toolbar {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 12px;
+    }
+    .search-field {
+      position: relative;
+      min-width: 0;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      border: 1.5px solid var(--line);
+      border-radius: 18px;
+      background: #fffefb;
+      transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+    }
+    .search-field:hover { border-color: rgba(36, 55, 44, 0.28); }
+    .search-field:focus-within {
+      border-color: var(--ink);
+      background: #fff;
+      box-shadow: 0 0 0 4px rgba(36, 55, 44, 0.07);
+    }
+    .search-icon {
+      position: absolute;
+      left: 18px;
+      width: 21px;
+      height: 21px;
+      color: var(--muted);
+      pointer-events: none;
+    }
+    .search-input {
+      width: 100%;
+      height: 100%;
+      padding: 0 52px 0 51px;
+      border: 0;
+      border-radius: inherit;
+      outline: 0;
+      background: transparent;
+      color: var(--ink);
+      font-size: 15px;
+    }
+    .search-input::placeholder { color: #8b8b7d; opacity: 1; }
+    .search-input::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
+    .search-clear {
+      position: absolute;
+      top: 50%;
+      right: 12px;
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      background: var(--paper);
+      color: #586257;
+      cursor: pointer;
+      transform: translateY(-50%);
+      transition: background 0.2s, color 0.2s;
+    }
+    .search-clear:hover { background: var(--ink); color: #fff; }
+    .search-clear svg { width: 16px; height: 16px; }
+    .random-btn {
+      height: 60px;
+      padding: 0 25px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      border: 0;
+      border-radius: 18px;
+      background: var(--accent-strong);
+      color: #fffdf8;
+      box-shadow: 0 10px 22px rgba(148, 47, 20, 0.24), inset 0 -2px 0 rgba(112, 35, 15, 0.16);
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: transform 0.22s var(--ease), background 0.2s, box-shadow 0.22s;
+    }
+    .random-btn:hover {
+      background: var(--accent-stronger);
+      box-shadow: 0 14px 26px rgba(148, 47, 20, 0.3), inset 0 -2px 0 rgba(112, 35, 15, 0.16);
+      transform: translateY(-2px);
+    }
+    .random-btn:active { transform: translateY(1px); }
+    .random-btn:focus-visible { outline-color: var(--ink); }
+    .random-icon { width: 21px; height: 21px; }
+
+    .filter-row {
+      margin-top: 18px;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px 16px;
+    }
+    .filter-label {
+      flex: 0 0 auto;
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+    }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; min-width: 0; }
+    .filter-btn {
+      height: 38px;
+      padding: 0 14px 0 16px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      border: 1.5px solid transparent;
+      border-radius: var(--radius-sm);
+      background: #f3ecdf;
+      color: #4e5a50;
+      font-size: 13.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s, transform 0.2s, box-shadow 0.2s;
+    }
+    .filter-btn:hover { background: #ebe1d0; transform: translateY(-1px); }
+    .filter-btn[aria-pressed="true"] {
+      background: var(--ink);
+      color: var(--surface);
+      box-shadow: 0 6px 14px rgba(36, 55, 44, 0.18);
+    }
+    .filter-count {
+      min-width: 20px;
+      height: 20px;
+      padding: 0 5px;
+      display: inline-grid;
+      place-items: center;
+      border-radius: var(--radius-sm);
+      background: rgba(36, 55, 44, 0.08);
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1;
+    }
+    .filter-btn[aria-pressed="true"] .filter-count { background: rgba(255, 250, 241, 0.17); color: #ffe4bf; }
+    /* 站长推荐：用暖橙色和星标与普通分类区分 */
+    .filter-btn--featured {
+      border-color: rgba(228, 90, 51, 0.22);
+      background: var(--accent-soft);
+      color: #78331e;
+      font-weight: 700;
+    }
+    .filter-btn--featured:hover { background: #ffcbb3; }
+    .filter-btn--featured[aria-pressed="true"] {
+      border-color: transparent;
+      background: var(--accent-strong);
+      color: #fffdf8;
+      box-shadow: 0 6px 14px rgba(148, 47, 20, 0.22);
+    }
+    .filter-btn--featured .filter-count { background: rgba(185, 61, 30, 0.11); color: inherit; }
+    .filter-btn--featured[aria-pressed="true"] .filter-count { background: rgba(255, 255, 255, 0.18); color: #fff1db; }
+    .filter-star { margin-right: -2px; font-size: 11px; }
+
+    .pick-bar {
+      min-height: 52px;
+      margin: 20px 0 26px;
+      padding: 11px 15px;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      border: 1.5px solid transparent;
+      border-radius: 16px;
+      background: #f7f0e4;
+      color: #686b5e;
+      transition: background 0.25s, border-color 0.25s, color 0.25s;
+    }
+    .pick-icon {
+      flex: 0 0 auto;
+      width: 28px;
+      height: 28px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: #fff9ef;
+      color: var(--accent);
+      font-size: 13px;
+      box-shadow: 0 2px 7px rgba(78, 55, 30, 0.08);
+    }
+    .pick-text { margin: 0; font-size: 13.5px; line-height: 1.65; }
+    .pick-text strong { color: var(--ink); font-weight: 800; }
+    .pick-bar[data-state="active"] {
+      border-color: #cbd9b7;
+      background: var(--success-bg);
+      color: #42533a;
+    }
+    .pick-bar[data-state="active"] .pick-icon { background: var(--success); color: #fff; box-shadow: none; }
+    .pick-bar[data-state="empty"] {
+      border-color: #f0caa6;
+      background: var(--warning-bg);
+      color: var(--warning);
+    }
+    .pick-bar[data-state="empty"] .pick-icon { background: #fff8ee; color: var(--warning); }
+
+    /* ---------- 结果标题与卡片网格 ---------- */
+    .results-head {
+      margin-bottom: 20px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .section-kicker {
+      margin: 0 0 5px;
+      color: var(--accent-deep);
+      font-size: 10.5px;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: 0.2em;
+    }
+    .results-head h2 {
+      margin: 0;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-family: var(--font-display);
+      font-size: 31px;
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: 0.02em;
+    }
+    .count-badge {
+      padding: 4px 10px 5px;
+      display: inline-flex;
+      align-items: baseline;
+      gap: 3px;
+      border-radius: var(--radius-sm);
+      background: var(--ink);
+      color: var(--surface);
+      font-family: var(--font-body);
+      font-size: 11.5px;
+      font-weight: 700;
+      line-height: 1.4;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+    }
+    .results-note {
+      margin: 0 0 5px;
+      color: #8a8678;
+      font-size: 12.5px;
+      letter-spacing: 0.05em;
+      white-space: nowrap;
+    }
+    .dish-grid {
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 17px;
+      list-style: none;
+    }
+    .dish-card {
+      --tone: #f3c39d;
+      position: relative;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border: 1.5px solid var(--line);
+      border-radius: 22px;
+      background: var(--card);
+      transition: transform 0.28s var(--ease), box-shadow 0.28s var(--ease), border-color 0.28s;
+    }
+    .dish-card[data-tone="1"] { --tone: #f4b58f; }
+    .dish-card[data-tone="2"] { --tone: #cfdca5; }
+    .dish-card[data-tone="3"] { --tone: #f0d18e; }
+    .dish-card[data-tone="4"] { --tone: #efb079; }
+    .dish-card[data-tone="5"] { --tone: #f3d29d; }
+    .dish-card[data-tone="6"] { --tone: #f4b9c2; }
+    .dish-card[data-tone="7"] { --tone: #ffc4a6; }
+    .dish-card[data-tone="8"] { --tone: #bdd1b5; }
+    .dish-card[data-tone="9"] { --tone: #b8d7ce; }
+    .dish-card:hover {
+      border-color: rgba(36, 55, 44, 0.25);
+      box-shadow: 0 18px 34px rgba(75, 51, 28, 0.11);
+      transform: translateY(-4px);
+    }
+    .dish-art {
+      position: relative;
+      height: 174px;
+      flex: 0 0 auto;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      isolation: isolate;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.18), transparent 45%), var(--tone);
+    }
+    .dish-art::before {
+      content: "";
+      position: absolute;
+      z-index: 0;
+      width: 138px;
+      height: 138px;
+      border-radius: 50%;
+      background: rgba(255, 252, 245, 0.48);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.5), 0 14px 26px rgba(74, 48, 25, 0.08);
+    }
+    .dish-art::after {
+      content: "";
+      position: absolute;
+      top: -40px;
+      right: -38px;
+      z-index: -1;
+      width: 104px;
+      height: 104px;
+      border: 20px solid rgba(255, 255, 255, 0.22);
+      border-radius: 50%;
+    }
+    .dish-emoji {
+      position: relative;
+      z-index: 1;
+      font-family: var(--font-emoji);
+      font-size: 80px;
+      line-height: 1;
+      filter: drop-shadow(0 13px 10px rgba(69, 41, 21, 0.19));
+      transition: transform 0.35s var(--ease);
+    }
+    .dish-card:hover .dish-emoji { transform: rotate(-5deg) scale(1.06); }
+
+    /* 第 9 道“奶龙肉块”的图标：纯 CSS 绘制的玻璃黄桃罐头 */
+    .peach-jar {
+      position: relative;
+      top: 12px;
+      z-index: 1;
+      width: 100px;
+      height: 129px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      filter: drop-shadow(0 13px 10px rgba(69, 41, 21, 0.2));
+      transform-origin: 50% 100%;
+      transition: transform 0.35s var(--ease);
+    }
+    .dish-card:hover .peach-jar { transform: rotate(-4deg) scale(1.04); }
+    .jar-lid {
+      position: relative;
+      z-index: 3;
+      width: 82px;
+      height: 18px;
+      border: 2px solid #a36825;
+      border-radius: 9px 9px 5px 5px;
+      background: repeating-linear-gradient(90deg, #e8ad45 0, #e8ad45 4px, #f7cf70 4px, #f7cf70 8px);
+      box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.42), 0 3px 0 #b6772c, 0 5px 6px rgba(87, 48, 17, 0.15);
+    }
+    .jar-lid::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: 5px;
+      right: 5px;
+      height: 2px;
+      border-radius: 2px;
+      background: rgba(255, 255, 255, 0.38);
+    }
+    .jar-body {
+      position: relative;
+      width: 100px;
+      height: 113px;
+      margin-top: -2px;
+      overflow: hidden;
+      border: 3px solid rgba(255, 255, 255, 0.8);
+      border-radius: 18px 18px 22px 22px;
+      background: linear-gradient(110deg, rgba(255, 255, 255, 0.48), rgba(255, 249, 229, 0.2) 32%, rgba(255, 246, 218, 0.26) 68%, rgba(255, 255, 255, 0.48));
+      box-shadow: inset 0 0 0 2px rgba(143, 105, 55, 0.18), inset 8px 0 9px rgba(255, 255, 255, 0.26), inset -8px 0 10px rgba(158, 111, 44, 0.1), 0 8px 13px rgba(78, 45, 22, 0.15);
+    }
+    .jar-syrup {
+      position: absolute;
+      top: 26px;
+      right: 3px;
+      bottom: 3px;
+      left: 3px;
+      border-radius: 8px 8px 16px 16px;
+      background: linear-gradient(180deg, rgba(255, 235, 154, 0.68), rgba(255, 197, 66, 0.86));
+      box-shadow: inset 0 5px 7px rgba(255, 255, 255, 0.36), inset 0 -8px 10px rgba(196, 119, 24, 0.13);
+    }
+    .peach-piece {
+      position: absolute;
+      z-index: 1;
+      width: 42px;
+      height: 32px;
+      border: 1.5px solid rgba(196, 111, 23, 0.35);
+      border-radius: 54% 46% 48% 52% / 58% 55% 45% 42%;
+      background: radial-gradient(circle at 34% 28%, #fff3a4 0 13%, #ffd65d 38%, #ffb52d 68%, #e88d1d 100%);
+      box-shadow: inset -4px -4px 0 rgba(196, 111, 23, 0.13), inset 4px 4px 0 rgba(255, 245, 184, 0.3), 0 3px 5px rgba(138, 81, 18, 0.18);
+    }
+    .peach-piece::after {
+      content: "";
+      position: absolute;
+      top: 8px;
+      left: 13px;
+      width: 13px;
+      height: 9px;
+      border-radius: 50%;
+      background: rgba(175, 86, 20, 0.22);
+      box-shadow: inset 0 2px 3px rgba(129, 57, 15, 0.2);
+      transform: rotate(-8deg);
+    }
+    .peach-piece--1 { top: 33px; left: 3px; transform: rotate(-24deg); }
+    .peach-piece--2 { top: 30px; right: 2px; transform: rotate(18deg); }
+    .peach-piece--3 { top: 55px; left: 23px; width: 46px; transform: rotate(4deg); }
+    .jar-glare {
+      position: absolute;
+      top: 10px;
+      left: 7px;
+      z-index: 3;
+      width: 8px;
+      height: 64px;
+      border-radius: 99px;
+      background: linear-gradient(to bottom, rgba(255, 255, 255, 0.88), rgba(255, 255, 255, 0.12));
+      transform: rotate(2deg);
+    }
+    .jar-label {
+      position: absolute;
+      bottom: 7px;
+      left: 50%;
+      z-index: 4;
+      padding: 2px 7px 3px;
+      border: 1px solid rgba(154, 92, 28, 0.2);
+      border-radius: 5px;
+      background: #fff9e9;
+      color: #99521b;
+      box-shadow: 0 2px 0 rgba(142, 80, 22, 0.13);
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.25;
+      letter-spacing: 0.08em;
+      white-space: nowrap;
+      transform: translateX(-50%) rotate(-2deg);
+    }
+    .dish-category {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      z-index: 2;
+      height: 26px;
+      padding: 0 11px;
+      display: inline-flex;
+      align-items: center;
+      border-radius: var(--radius-sm);
+      background: rgba(255, 252, 245, 0.9);
+      color: #314236;
+      box-shadow: 0 3px 8px rgba(66, 46, 26, 0.06);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+    }
+    .dish-index {
+      position: absolute;
+      right: 13px;
+      bottom: 9px;
+      z-index: 1;
+      color: rgba(36, 55, 44, 0.42);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 15px;
+      font-style: italic;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+    }
+    .picked-flag {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      z-index: 3;
+      height: 26px;
+      padding: 0 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      border-radius: var(--radius-sm);
+      background: var(--ink);
+      color: #fff9ef;
+      box-shadow: 0 5px 12px rgba(36, 55, 44, 0.2);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+    .dish-body {
+      padding: 16px 17px 17px;
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+    }
+    .dish-name {
+      margin: 0 0 7px;
+      color: var(--ink);
+      font-family: var(--font-display);
+      font-size: 23px;
+      font-weight: 700;
+      line-height: 1.3;
+      letter-spacing: 0.01em;
+    }
+    .dish-desc {
+      flex: 1;
+      margin: 0 0 14px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.75;
+    }
+    .dish-tags { margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; list-style: none; }
+    .dish-tag {
+      height: 25px;
+      padding: 0 9px;
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid rgba(36, 55, 44, 0.08);
+      border-radius: var(--radius-sm);
+      background: #f5efe4;
+      color: #626558;
+      font-size: 11px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .dish-tag::before { content: "#"; margin-right: 1px; color: #a09a88; }
+
+    /* 被随机推荐选中的卡片：边框 + 标签 + 高亮阴影，不只依赖颜色 */
+    .dish-card.is-picked {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(228, 90, 51, 0.17), 0 22px 40px rgba(145, 70, 33, 0.16);
+      transform: translateY(-4px);
+    }
+    .dish-card.is-picked:hover { transform: translateY(-5px); }
+    @media (prefers-reduced-motion: no-preference) {
+      .dish-card.is-picked .dish-emoji,
+      .dish-card.is-picked .peach-jar { animation: emoji-cheer 0.58s var(--ease); }
+    }
+    @keyframes emoji-cheer {
+      0% { transform: rotate(0) scale(1); }
+      35% { transform: rotate(-8deg) scale(1.11); }
+      68% { transform: rotate(5deg) scale(1.04); }
+      100% { transform: rotate(0) scale(1); }
+    }
+
+    /* ---------- 空状态 ---------- */
+    .empty-state {
+      padding: 46px 20px 42px;
+      border: 1.5px dashed rgba(36, 55, 44, 0.22);
+      border-radius: 24px;
+      background: #faf5eb;
+      text-align: center;
+    }
+    .empty-art {
+      width: 82px;
+      height: 82px;
+      margin: 0 auto 15px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: #f1e7d6;
+      box-shadow: inset 0 0 0 7px rgba(255, 250, 241, 0.55);
+      font-family: var(--font-emoji);
+      font-size: 42px;
+      line-height: 1;
+      transform: rotate(-4deg);
+    }
+    .empty-state h3 {
+      margin: 0 0 8px;
+      font-family: var(--font-display);
+      font-size: 26px;
+      font-weight: 700;
+    }
+    .empty-state p {
+      max-width: 420px;
+      margin: 0 auto 21px;
+      color: var(--muted);
+      font-size: 13.5px;
+      line-height: 1.8;
+    }
+    .ghost-btn {
+      height: 42px;
+      padding: 0 19px;
+      border: 1.5px solid var(--ink);
+      border-radius: var(--radius-sm);
+      background: transparent;
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s, transform 0.2s;
+    }
+    .ghost-btn:hover { background: var(--ink); color: var(--surface); transform: translateY(-1px); }
+
+    /* ---------- 页脚 ---------- */
+    .site-footer {
+      width: min(1180px, calc(100% - 48px));
+      margin: 0 auto;
+      padding: 27px 0 36px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      color: #626759;
+    }
+    .footer-mark {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+    .footer-mark span { padding: 0 5px; color: var(--accent); }
+    .footer-meta {
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #858272;
+      font-size: 11.5px;
+      letter-spacing: 0.06em;
+    }
+    .footer-meta::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
+
+    /* ---------- 响应式：平板两列，手机单列 ---------- */
+    @media (max-width: 1100px) {
+      .hero-art { transform: scale(0.92); transform-origin: center right; }
+      .menu-board { padding: 28px 28px 36px; }
+      .dish-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+      .dish-art { height: 184px; }
+      .dish-emoji { font-size: 88px; }
+      .dish-name { font-size: 25px; }
+      .dish-desc { font-size: 13.5px; }
+    }
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; padding: 24px 4px 42px; }
+      .hero-art { display: none; }
+      .hero h1 { font-size: clamp(3.1rem, 9vw, 4.6rem); }
+      .hero-lead { max-width: 520px; }
+    }
+    @media (max-width: 680px) {
+      .site-header, .hero { width: calc(100% - 32px); }
+      .site-header { min-height: 76px; }
+      .brand-mark { width: 40px; height: 40px; font-size: 20px; }
+      .brand-copy strong { font-size: 19px; }
+      .header-note { display: none; }
+      .hero { gap: 0; padding: 30px 2px 34px; }
+      .eyebrow { margin-bottom: 16px; font-size: 11px; letter-spacing: 0.14em; }
+      .hero h1 { font-size: clamp(2.8rem, 13vw, 3.9rem); line-height: 1.16; letter-spacing: -0.045em; }
+      .hero-lead { margin: 20px 0 21px; font-size: 14.5px; line-height: 1.85; }
+      .hero-link { font-size: 13px; }
+      .menu-board { width: calc(100% - 24px); padding: 18px 15px 28px; border-radius: 27px; }
+      .toolbar { grid-template-columns: 1fr; gap: 10px; }
+      .search-field { height: 54px; border-radius: 16px; }
+      .search-input { padding-right: 50px; font-size: 14px; }
+      .random-btn { width: 100%; height: 52px; border-radius: 16px; letter-spacing: 0.08em; }
+      .filter-row { margin-top: 16px; flex-direction: column; align-items: flex-start; gap: 9px; }
+      .filter-label { font-size: 12px; }
+      .filters { width: 100%; gap: 6px; }
+      .filter-btn { height: 36px; padding: 0 10px 0 12px; gap: 5px; font-size: 13px; }
+      .filter-count { min-width: 18px; height: 18px; padding: 0 4px; font-size: 10px; }
+      .pick-bar { margin: 16px 0 22px; padding: 12px 13px; align-items: flex-start; border-radius: 14px; }
+      .pick-icon { width: 25px; height: 25px; margin-top: 1px; font-size: 12px; }
+      .pick-text { font-size: 12.5px; }
+      .results-head { margin-bottom: 16px; }
+      .results-head h2 { gap: 8px; font-size: 27px; }
+      .results-note { display: none; }
+      .dish-grid { grid-template-columns: 1fr; gap: 15px; }
+      .dish-art { height: 178px; }
+      .dish-emoji { font-size: 84px; }
+      .dish-body { padding: 16px 16px 17px; }
+      .dish-name { font-size: 24px; }
+      .dish-desc { margin-bottom: 13px; font-size: 13.5px; }
+      .dish-tag { height: 27px; padding: 0 10px; font-size: 11.5px; }
+      .empty-state { padding: 37px 16px 34px; border-radius: 20px; }
+      .empty-art { width: 72px; height: 72px; font-size: 36px; }
+      .empty-state h3 { font-size: 24px; }
+      .site-footer {
+        width: calc(100% - 36px);
+        padding: 23px 0 31px;
+        flex-direction: column;
+        justify-content: center;
+        gap: 8px;
+        text-align: center;
+      }
+      .footer-mark { font-size: 13px; }
+    }
+    @media (max-width: 360px) {
+      .filters { gap: 5px; }
+      .filter-btn { padding: 0 8px 0 10px; gap: 4px; font-size: 12px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body id="top">
+  <a class="skip-link" href="#menu">跳到今日食单</a>
+
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="好味指南，回到顶部">
+      <span class="brand-mark" aria-hidden="true">好</span>
+      <span class="brand-copy">
+        <strong>好味指南</strong>
+        <small>HAOWEI NOTES</small>
+      </span>
+    </a>
+    <p class="header-note"><span aria-hidden="true"></span>今日营业 · 只为好好吃饭</p>
+  </header>
+
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <p class="eyebrow"><span aria-hidden="true"></span>每日食单 · 09 道好味</p>
+      <h1 id="hero-title">今天，想吃点<br><span class="hero-accent">什么好呢？</span></h1>
+      <p class="hero-lead">不纠结，从 9 道用心搭配的日常美味里，找到此刻最对胃口的那一道。</p>
+      <a class="hero-link" href="#menu">
+        <span>看看今天吃什么</span>
+        <span class="hero-arrow" aria-hidden="true">↓</span>
+      </a>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <span class="hero-stamp">今日宜<strong>好好吃饭</strong></span>
+      <div class="hero-plate"><span class="plate-emoji">🍜</span></div>
+      <span class="hero-tag">9 道好味<small>任你挑选</small></span>
+    </div>
+  </section>
+
+  <main id="menu" class="menu-board">
+    <section class="controls" aria-label="搜索、筛选与随机推荐">
+      <div class="toolbar">
+        <div class="search-field">
+          <label class="sr-only" for="searchInput">搜索菜品</label>
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="m20 20-3.5-3.5"></path>
+          </svg>
+          <input id="searchInput" class="search-input" type="search" placeholder="搜菜名、简介或标签，例如「酸甜」" autocomplete="off" spellcheck="false">
+          <button id="clearSearch" class="search-clear" type="button" aria-label="清空搜索" hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <path d="M7 7l10 10M17 7 7 17"></path>
+            </svg>
+          </button>
+        </div>
+        <button id="randomBtn" class="random-btn" type="button">
+          <svg class="random-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true">
+            <path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z"></path>
+            <path d="m19 15 .8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15Z"></path>
+          </svg>
+          <span>随机推荐</span>
+        </button>
+      </div>
+
+      <div class="filter-row">
+        <span class="filter-label">按分类挑</span>
+        <div id="filters" class="filters" role="group" aria-label="分类筛选"></div>
+      </div>
+
+      <div id="pickBar" class="pick-bar" data-state="idle" role="status" aria-live="polite" aria-atomic="true">
+        <span class="pick-icon" aria-hidden="true">✦</span>
+        <p id="pickText" class="pick-text">选择困难？点一下「随机推荐」，把今天的好味交给运气。</p>
+      </div>
+    </section>
+
+    <section class="menu-list" aria-labelledby="menu-title">
+      <div class="results-head">
+        <div>
+          <p class="section-kicker">TODAY'S MENU</p>
+          <h2 id="menu-title">
+            今日好味
+            <span class="count-badge" aria-live="polite" aria-atomic="true"><span id="resultCount">9</span> 道</span>
+          </h2>
+        </div>
+        <p class="results-note">按心情选，不按排名</p>
+      </div>
+
+      <ul id="dishGrid" class="dish-grid" aria-label="菜品列表"></ul>
+
+      <div id="emptyState" class="empty-state" hidden>
+        <div class="empty-art" aria-hidden="true">🍽️</div>
+        <h3>这一口，暂时没找到</h3>
+        <p>换个关键词，或切回「全部」看看其他好味。</p>
+        <button id="resetFilters" class="ghost-btn" type="button">清空搜索与筛选</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p class="footer-mark">好味指南<span>·</span>认真吃饭，就是认真生活。</p>
+    <p class="footer-meta">纯本地页面 · 无外部依赖</p>
+  </footer>
+
+  <script>
+    (() => {
+      'use strict';
+
+      // 菜品数据：固定 9 道，类别与筛选按钮一一对应。
+      const dishes = [
+        {
+          id: 1,
+          name: '番茄牛腩拌面',
+          category: '主食',
+          desc: '大块牛腩炖到软烂，裹满酸甜番茄汤汁，每一口都浓郁开胃。',
+          tags: ['酸甜', '浓郁', '暖胃'],
+          emoji: '🍜'
+        },
+        {
+          id: 2,
+          name: '照烧鸡腿饭',
+          category: '主食',
+          desc: '焦香鸡腿刷上甜咸照烧汁，配上热腾腾米饭，是工作日的小确幸。',
+          tags: ['酱香', '下饭', '便当'],
+          emoji: '🍱'
+        },
+        {
+          id: 3,
+          name: '脆皮鲜肉锅贴',
+          category: '小吃',
+          desc: '薄脆底壳咔嚓作响，鲜肉馅饱满多汁，一口一个刚刚好。',
+          tags: ['焦脆', '鲜香', '现煎'],
+          emoji: '🥟'
+        },
+        {
+          id: 4,
+          name: '孜然香辣薯角',
+          category: '小吃',
+          desc: '外酥里糯的薯角撒上孜然和辣椒粉，越嚼越香，追剧必备。',
+          tags: ['香辣', '酥脆', '追剧'],
+          emoji: '🍟'
+        },
+        {
+          id: 5,
+          name: '焦糖布丁',
+          category: '甜品',
+          desc: '轻轻一晃就颤巍巍的布丁，入口即化，焦糖微苦刚好中和甜腻。',
+          tags: ['奶香', '顺滑', '焦糖'],
+          emoji: '🍮'
+        },
+        {
+          id: 6,
+          name: '草莓奶油松饼',
+          category: '甜品',
+          desc: '松软厚松饼夹着轻盈奶油与新鲜草莓，把周末的甜蜜感装进盘子里。',
+          tags: ['松软', '酸甜', 'Brunch'],
+          emoji: '🥞'
+        },
+        {
+          id: 7,
+          name: '满杯西柚气泡水',
+          category: '饮品',
+          desc: '大片西柚配着细密气泡，酸甜清爽，一口驱散油腻和困意。',
+          tags: ['清爽', '微酸', '解腻'],
+          emoji: '🍹'
+        },
+        {
+          id: 8,
+          name: '桂花乌龙拿铁',
+          category: '饮品',
+          desc: '醇厚乌龙茶底融入绵密奶泡，桂花香气在舌尖慢慢散开。',
+          tags: ['茶香', '桂花', 'Tea'],
+          emoji: '🍵'
+        },
+        {
+          id: 9,
+          name: '奶龙肉块',
+          category: '站长推荐！！',
+          desc: '软嫩肉块裹满浓郁奶香，配一罐清甜黄桃，咸甜交织，站长拍胸脯推荐！',
+          tags: ['站长力荐', '奶香', '黄桃'],
+          emoji: '🍑'
+        }
+      ];
+
+      const categories = ['全部', '主食', '小吃', '甜品', '饮品', '站长推荐！！'];
+
+      // emoji 字段保留 🍑，卡片里则用这组 CSS 元素画出一罐玻璃黄桃。
+      const peachJarIcon = `
+        <span class="peach-jar" aria-hidden="true">
+          <span class="jar-lid"></span>
+          <span class="jar-body">
+            <span class="jar-syrup"></span>
+            <span class="peach-piece peach-piece--1"></span>
+            <span class="peach-piece peach-piece--2"></span>
+            <span class="peach-piece peach-piece--3"></span>
+            <span class="jar-glare"></span>
+            <span class="jar-label">黄桃</span>
+          </span>
+        </span>`;
+
+      const state = {
+        query: '',
+        category: '全部',
+        recommendedId: null,
+        pickedName: '',
+        pickStatus: 'idle' // idle：默认提示；active：已推荐；empty：无可见菜品
+      };
+
+      const els = {
+        search: document.querySelector('#searchInput'),
+        clearSearch: document.querySelector('#clearSearch'),
+        filters: document.querySelector('#filters'),
+        randomBtn: document.querySelector('#randomBtn'),
+        pickBar: document.querySelector('#pickBar'),
+        pickText: document.querySelector('#pickText'),
+        grid: document.querySelector('#dishGrid'),
+        empty: document.querySelector('#emptyState'),
+        resetFilters: document.querySelector('#resetFilters'),
+        resultCount: document.querySelector('#resultCount')
+      };
+
+      const normalize = value => String(value).trim().toLowerCase();
+
+      // 搜索菜名、简介、标签；支持空格分隔的多关键词，多个词需同时命中。
+      function getVisibleDishes() {
+        const tokens = normalize(state.query).split(/\s+/).filter(Boolean);
+
+        return dishes.filter(dish => {
+          const inCategory = state.category === '全部' || dish.category === state.category;
+          if (!inCategory) return false;
+          if (!tokens.length) return true;
+
+          // 统一转成小写后再做子串匹配，所以 "BRUNCH" 也能搜到 "Brunch"。
+          const haystack = normalize([dish.name, dish.desc, ...dish.tags].join(' '));
+          return tokens.every(token => haystack.includes(token));
+        });
+      }
+
+      function initFilters() {
+        els.filters.innerHTML = categories.map(category => {
+          const count = category === '全部'
+            ? dishes.length
+            : dishes.filter(dish => dish.category === category).length;
+          const featured = category === '站长推荐！！';
+          const star = featured ? '<span class="filter-star" aria-hidden="true">✦</span>' : '';
+          const className = featured ? 'filter-btn filter-btn--featured' : 'filter-btn';
+          return `<button class="${className}" type="button" data-category="${category}" aria-pressed="false">${star}${category}<span class="filter-count" aria-hidden="true">${count}</span></button>`;
+        }).join('');
+      }
+
+      function syncFilters() {
+        els.filters.querySelectorAll('.filter-btn').forEach(button => {
+          button.setAttribute('aria-pressed', String(button.dataset.category === state.category));
+        });
+      }
+
+      // 所有菜品字段均为内置常量，下面的模板字符串不接收用户输入。
+      function renderDishes(visible) {
+        els.grid.innerHTML = visible.map(dish => {
+          const picked = dish.id === state.recommendedId;
+          const tags = dish.tags.map(tag => `<li class="dish-tag">${tag}</li>`).join('');
+          const icon = dish.id === 9
+            ? peachJarIcon
+            : `<span class="dish-emoji" aria-hidden="true">${dish.emoji}</span>`;
+          return `
+            <li class="dish-card${picked ? ' is-picked' : ''}" data-id="${dish.id}" data-tone="${dish.id}">
+              <div class="dish-art">
+                <span class="dish-category">${dish.category}</span>
+                ${picked ? '<span class="picked-flag"><span aria-hidden="true">✦</span> 就吃它</span>' : ''}
+                ${icon}
+                <span class="dish-index" aria-hidden="true">0${dish.id}</span>
+              </div>
+              <div class="dish-body">
+                <h3 class="dish-name">${dish.name}</h3>
+                <p class="dish-desc">${dish.desc}</p>
+                <ul class="dish-tags" aria-label="${dish.name}的标签">${tags}</ul>
+              </div>
+            </li>`;
+        }).join('');
+      }
+
+      function renderPick() {
+        els.pickBar.dataset.state = state.pickStatus;
+
+        if (state.pickStatus === 'active' && state.pickedName) {
+          const dishName = document.createElement('strong');
+          dishName.textContent = state.pickedName;
+          els.pickText.replaceChildren('今天就吃这道 ', dishName, '，已经为你圈出来啦。');
+        } else if (state.pickStatus === 'empty') {
+          els.pickText.textContent = '当前筛选下没有可推荐的菜品，先换个关键词或分类再试试吧。';
+        } else {
+          els.pickText.textContent = '选择困难？点一下「随机推荐」，把今天的好味交给运气。';
+        }
+      }
+
+      function render() {
+        const visible = getVisibleDishes();
+        const hasResults = visible.length > 0;
+
+        els.resultCount.textContent = String(visible.length);
+        els.clearSearch.hidden = state.query.length === 0;
+        els.grid.hidden = !hasResults;
+        els.empty.hidden = hasResults;
+        syncFilters();
+
+        if (hasResults) renderDishes(visible);
+        else els.grid.replaceChildren();
+
+        renderPick();
+      }
+
+      function clearRecommendation() {
+        state.recommendedId = null;
+        state.pickedName = '';
+        state.pickStatus = 'idle';
+      }
+
+      function resetAll() {
+        state.query = '';
+        state.category = '全部';
+        els.search.value = '';
+        clearRecommendation();
+        render();
+        els.search.focus();
+      }
+
+      // 搜索：输入即筛选，并与当前分类叠加。
+      els.search.addEventListener('input', () => {
+        state.query = els.search.value;
+        clearRecommendation();
+        render();
+      });
+
+      els.clearSearch.addEventListener('click', () => {
+        state.query = '';
+        els.search.value = '';
+        clearRecommendation();
+        render();
+        els.search.focus();
+      });
+
+      // 分类筛选：事件委托，重绘时按钮本身不被替换，键盘焦点得以保留。
+      els.filters.addEventListener('click', event => {
+        const button = event.target.closest('.filter-btn');
+        if (!button) return;
+        state.category = button.dataset.category;
+        clearRecommendation();
+        render();
+      });
+
+      // 随机推荐：只在当前可见菜品里选择；空结果只提示，不清空用户的筛选条件。
+      els.randomBtn.addEventListener('click', () => {
+        const visible = getVisibleDishes();
+
+        if (!visible.length) {
+          state.recommendedId = null;
+          state.pickedName = '';
+          state.pickStatus = 'empty';
+          render();
+          return;
+        }
+
+        // 多于一道时避开上一道，避免再次点击后画面看起来没有变化。
+        const pool = visible.length > 1 && state.recommendedId !== null
+          ? visible.filter(dish => dish.id !== state.recommendedId)
+          : visible;
+        const pick = pool[Math.floor(Math.random() * pool.length)];
+
+        state.recommendedId = pick.id;
+        state.pickedName = pick.name;
+        state.pickStatus = 'active';
+        render();
+
+        const card = els.grid.querySelector(`[data-id="${pick.id}"]`);
+        if (card) {
+          const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          card.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'nearest' });
+        }
+      });
+
+      els.resetFilters.addEventListener('click', resetAll);
+
+      initFilters();
+      render();
+    })();
+  </script>
+</body>
+</html>
